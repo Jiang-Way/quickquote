@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Create clear, professional freelance quotes in seconds." />
+  <title>QuickQuote &mdash; Freelance quote generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Quick<span>Quote</span></a>
+    <p>Professional quotes, without the paperwork.</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">FREE &bull; PRIVATE &bull; NO SIGN-UP</p>
+        <h1>Turn a project idea into a <em>clear quote.</em></h1>
+        <p class="lede">Add your services, set your price, and export a polished quote your client can understand.</p>
+      </div>
+      <div class="trust"><strong id="itemCount">1</strong><span>service<br />item</span></div>
+    </section>
+
+    <section class="workspace">
+      <form id="quoteForm" class="editor" autocomplete="off">
+        <div class="section-title"><span>01</span><h2>Project details</h2></div>
+        <div class="grid two">
+          <label>Your name<input id="sender" value="Jiang Way" /></label>
+          <label>Client<input id="client" placeholder="Client or company" /></label>
+          <label>Project<input id="project" value="Website development" /></label>
+          <label>Valid until<input id="validUntil" type="date" /></label>
+        </div>
+
+        <div class="section-title"><span>02</span><h2>Services</h2></div>
+        <div id="items" class="items"></div>
+        <button id="addItem" type="button" class="add">+ Add another service</button>
+
+        <div class="section-title"><span>03</span><h2>Terms</h2></div>
+        <div class="grid two">
+          <label>Currency<select id="currency"><option value="$">USD &mdash; $</option><option value="&#165;">CNY &mdash; &#165;</option><option value="&#8364;">EUR &mdash; &#8364;</option><option value="Rp">IDR &mdash; Rp</option></select></label>
+          <label>Tax rate (%)<input id="tax" type="number" min="0" max="100" value="0" /></label>
+        </div>
+        <label>Notes<textarea id="notes" rows="3">50% deposit to begin. Remaining balance due on delivery.</textarea></label>
+      </form>
+
+      <aside class="preview" id="printArea">
+        <div class="paper">
+          <div class="paper-head"><div><small>QUOTE</small><h2 id="pProject">Website development</h2></div><b>QQ</b></div>
+          <div class="meta"><div><small>PREPARED BY</small><p id="pSender">Jiang Way</p></div><div><small>PREPARED FOR</small><p id="pClient">Your client</p></div><div><small>VALID UNTIL</small><p id="pDate">&mdash;</p></div></div>
+          <div id="pItems" class="p-items"></div>
+          <div class="totals"><div><span>Subtotal</span><b id="subtotal">$0</b></div><div><span>Tax</span><b id="taxTotal">$0</b></div><div class="grand"><span>Total</span><b id="total">$0</b></div></div>
+          <div class="paper-notes"><small>NOTES & TERMS</small><p id="pNotes"></p></div>
+          <footer>Thank you for the opportunity.</footer>
+        </div>
+        <button id="printBtn" class="print" type="button">Export / Print quote</button>
+        <p class="privacy">Your data stays in this browser.</p>
+      </aside>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
